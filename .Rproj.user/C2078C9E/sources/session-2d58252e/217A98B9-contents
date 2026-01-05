@@ -1,0 +1,130 @@
+---
+title: "Philip Nguyen's Resume"
+author: Philip Nguyen
+date: "`r Sys.Date()`"
+params:
+  pdf_mode:
+    value: false
+output:
+  pagedown::html_resume:
+    css: ['dd_cv.css', 'dd_resume.css', 'resume']
+---
+
+```{r, include=FALSE}
+knitr::opts_chunk$set(
+  results='asis', 
+  echo = FALSE
+)
+
+source("cv_printing_functions.r")
+
+
+# Read in all data and initialize a CV printer object
+CV <- create_CV_object(
+  data_location = "https://docs.google.com/spreadsheets/d/19OdVJQeQxhQNacmjvWOzD5aEm1anjXgVq6JIjI_7VHg/edit?usp=sharing",
+  pdf_mode = params$pdf_mode,
+  resume_mode = TRUE
+)
+
+```
+
+
+```{r}
+# When in pdf export mode the little dots are unaligned, so fix that with some conditional CSS.
+if(params$pdf_mode) {
+    cat("
+<style>
+:root{
+  --decorator-outer-offset-left: -6.5px;
+}
+</style>")
+}
+```
+
+
+Aside
+================================================================================
+
+
+```{r}
+# Build interactive network of positions colored by section
+# and connected if they occurred in the same year
+datadrivencv::build_network_logo(CV$entries_data)
+```
+
+
+
+```{r}
+if(params$pdf_mode){
+  cat("View this resume online with links at _philintheblank.me/resume/_")
+} else {
+  cat("[<i class='fas fa-download'></i> Download a PDF of this CV](https://github.com/nstrayer/cv/raw/master/strayer_resume.pdf)")
+}
+```
+
+
+Contact {#contact}
+--------------------------------------------------------------------------------
+
+```{r}
+CV |> print_contact_info()
+```
+
+
+
+Language Skills {#skills}
+--------------------------------------------------------------------------------
+
+```{r}
+CV |> print_skill_bars()
+```
+
+
+Disclaimer {#disclaimer}
+--------------------------------------------------------------------------------
+
+Made with the R package [**pagedown**](https://github.com/rstudio/pagedown). 
+
+The source code is available at [https://github.com/nguyenhphilip/resume](https://github.com/nguyenhphilip/resume).
+
+Main
+================================================================================
+
+Philip Nguyen {#title}
+--------------------------------------------------------------------------------
+
+```{r}
+# Note the special double pipe so we modify the CV object in place
+CV <- print_text_block(CV, "intro") 
+```
+
+
+Education {data-icon=graduation-cap data-concise=true}
+--------------------------------------------------------------------------------
+
+```{r}
+CV <- print_section(CV, 'education')
+```
+
+
+Selected Industry Experience {data-icon=suitcase data-concise=true}
+--------------------------------------------------------------------------------
+
+
+```{r}
+CV <- print_section(CV, 'professional_experience')
+```
+
+
+Writing and Publications {data-icon=chart-line data-concise=true}
+--------------------------------------------------------------------------------
+
+```{r}
+CV <- print_section(CV, 'writing_and_publications')
+```
+
+
+```{r}
+print_links(CV)
+```
+
