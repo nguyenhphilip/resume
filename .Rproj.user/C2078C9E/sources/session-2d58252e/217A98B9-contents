@@ -58,7 +58,7 @@ datadrivencv::build_network_logo(CV$entries_data)
 if(params$pdf_mode){
   cat("View this resume online with links at _philintheblank.me/resume/_")
 } else {
-  cat("[<i class='fas fa-download'></i> Download a PDF of this CV](https://github.com/nstrayer/cv/raw/master/strayer_resume.pdf)")
+  cat("[<i class='fas fa-download'></i> Download a PDF of this resume](https://github.com/nguyenhphilip/resume/blob/main/2026_PN_RESUME.pdf)")
 }
 ```
 
